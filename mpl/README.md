@@ -209,4 +209,142 @@ for letter in text:
 print(letters)
 ```
 
+## Jupyter Notebooks
+
+### 9. `chart_types.ipynb`
+
+This notebook demonstrates four Matplotlib chart types using example data:
+
+- A vertical and a horizontal bar chart comparing estimated 2025 tourist counts for four countries.
+- A pie chart showing an estimated revenue share across four sectors.
+- A grouped bar chart comparing bronze, silver, gold, and total medal counts for five nations at the Paris 2024 Olympics.
+
+The vertical bar chart:
+```python
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+
+Countries = ['France', 'Spain', 'USA', 'Turkey']
+counts = [100, 89, 79, 60]
+bar_labels = ['France', 'Spain', 'USA', 'T�rkiye']
+bar_colors = ['tab:blue', 'tab:orange', 'tab:green', 'tab:red']
+
+ax.bar(Countries, counts, label=bar_labels, color=bar_colors)
+ax.set_ylabel('Number of Tourists\n(Millions)')
+ax.set_title('Most Visited Countries in 2025 (Estimated)')
+ax.legend(title='Countries')
+
+plt.show()
+```
+
+The horizontal bar chart:
+```python
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+
+Countries = ['France', 'Spain', 'USA', 'Turkey']
+counts = [100, 89, 79, 60]
+bar_colors = ['tab:blue', 'tab:orange', 'tab:green', 'tab:red']
+
+ax.barh(Countries, counts, color=bar_colors)
+ax.invert_yaxis()
+ax.set_xlabel('Number of Tourists (Millions)')
+ax.set_title('Most Visited Countries in 2025 (Estimated)')
+
+plt.show()
+```
+
+The pie chart:
+```python
+import matplotlib.pyplot as plt
+
+labels = ['Services', 'Industry', 'Tourism', 'Agriculture']
+sizes = [55, 22, 17, 6]
+explode = (0.1, 0, 0, 0)
+
+fig, ax = plt.subplots()
+ax.pie(
+    sizes,
+    explode=explode,
+    labels=labels,
+    autopct='%1.1f%%',
+    shadow=True,
+    startangle=90,
+    colors=['#3498db', '#2ecc71', '#e74c3c', '#f1c40f'],
+)
+ax.set_title("Turkey's Revenue Share by Sector (Estimated)", fontsize=14, fontweight='bold')
+plt.show()
+```
+
+The grouped medal chart:
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+
+countries = ("United States", "China", "Japan", "Australia", "France")
+medal_data = {
+    'Bronze': (42, 24, 13, 16, 22),
+    'Silver': (44, 27, 12, 19, 26),
+    'Gold': (40, 40, 20, 18, 16),
+    'Total': (126, 91, 45, 53, 64),
+}
+
+x = np.arange(len(countries))
+width = 0.20
+multiplier = 0
+
+fig, ax = plt.subplots(figsize=(10, 6), layout='constrained')
+for medal_type, counts in medal_data.items():
+    offset = width * multiplier
+    rects = ax.bar(x + offset, counts, width, label=medal_type)
+    ax.bar_label(rects, padding=3, fontsize=9)
+    multiplier += 1
+
+ax.set_ylabel('Number of Medals')
+ax.set_title('Top 5 Nations by Medals (Paris 2024)')
+ax.set_xticks(x + width * 1.5)
+ax.set_xticklabels(countries)
+ax.legend(loc='upper right')
+ax.set_ylim(0, 140)
+
+plt.show()
+```
+
+### 10. `frequencyOfLetters.ipynb`
+
+This notebook analyzes a story about Margit, a clockmaker, and plots the frequency of each English alphabet letter. It ignores non-letter characters, converts letters to uppercase, includes letters with zero occurrences, sorts the letters by frequency, and displays the results as percentages in a bar chart.
+
+The long story text is omitted here; `story` contains that text in the notebook.
+The following code counts and plots its letter frequencies:
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from collections import Counter
+
+letters_only = [char.upper() for char in story if char.isalpha()]
+total_letters = len(letters_only)
+letter_counts = Counter(letters_only)
+
+alphabet = list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+most_common = [(letter, letter_counts[letter]) for letter in alphabet]
+most_common.sort(key=lambda item: item[1], reverse=True)
+
+letters = [item[0] for item in most_common]
+frequencies = [(item[1] / total_letters) * 100 for item in most_common]
+x = np.arange(len(letters))
+
+fig, ax = plt.subplots(figsize=(10, 4))
+ax.bar(x, frequencies, width=0.6, edgecolor="white", linewidth=0.7, color="#2ca02c")
+ax.set_xticks(x)
+ax.set_xticklabels(letters)
+ax.set_xlim(-0.5, len(letters) - 0.5)
+ax.set_ylim(0, max(frequencies) + 2)
+ax.set_title("Frequency of All 26 Letters in 'Alder & Sons' Story (%)", fontsize=12, pad=10)
+ax.set_ylabel("Frequency (%)")
+
+plt.show()
+```
+
 
