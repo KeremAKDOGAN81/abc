@@ -312,39 +312,126 @@ ax.set_ylim(0, 140)
 plt.show()
 ```
 
-### 10. `frequencyOfLetters.ipynb`
+### 10. `frequency_of_letters.ipynb`
 
-This notebook analyzes a story about Margit, a clockmaker, and plots the frequency of each English alphabet letter. It ignores non-letter characters, converts letters to uppercase, includes letters with zero occurrences, sorts the letters by frequency, and displays the results as percentages in a bar chart.
+This notebook analyzes two stories and can display their letter-frequency distributions in English or Turkish:
 
-The long story text is omitted here; `story` contains that text in the notebook.
-The following code counts and plots its letter frequencies:
+- `story1` contains the English story about Margit, a clockmaker.
+- `story2` contains the Turkish story about Nermin Hanım and a small bookshop.
+- The user chooses `e` for the English chart, `t` for the Turkish chart, or `b` for both charts.
+- Non-letter characters are ignored and all alphabet letters are included, even when a letter has no occurrences.
+- The chart is sorted from the most frequent to the least frequent letter and shows frequencies as percentages.
+- The notebook also finds and prints the longest word in each story.
+
+The Turkish text is converted to uppercase using a custom `turkish_upper` function, so Turkish-specific letters such as `Ç`, `Ğ`, `I`, `İ`, `Ö`, `Ş`, and `Ü` are handled correctly. The reusable plotting function creates a blue chart for the English story and a red chart for the Turkish story.
+
 ```python
 import matplotlib.pyplot as plt
 import numpy as np
 from collections import Counter
 
-letters_only = [char.upper() for char in story if char.isalpha()]
-total_letters = len(letters_only)
-letter_counts = Counter(letters_only)
 
-alphabet = list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
-most_common = [(letter, letter_counts[letter]) for letter in alphabet]
-most_common.sort(key=lambda item: item[1], reverse=True)
+def turkish_upper(text):
+    translation_map = {
+        "i": "İ",
+        "ı": "I",
+        "ş": "Ş",
+        "ğ": "Ğ",
+        "ç": "Ç",
+        "ö": "Ö",
+        "ü": "Ü",
+    }
+    upper_text = []
+    for char in text:
+        upper_text.append(translation_map.get(char, char.upper()))
+    return "".join(upper_text)
 
-letters = [item[0] for item in most_common]
-frequencies = [(item[1] / total_letters) * 100 for item in most_common]
-x = np.arange(len(letters))
 
-fig, ax = plt.subplots(figsize=(10, 4))
-ax.bar(x, frequencies, width=0.6, edgecolor="white", linewidth=0.7, color="#2ca02c")
-ax.set_xticks(x)
-ax.set_xticklabels(letters)
-ax.set_xlim(-0.5, len(letters) - 0.5)
-ax.set_ylim(0, max(frequencies) + 2)
-ax.set_title("Frequency of All 26 Letters in 'Alder & Sons' Story (%)", fontsize=12, pad=10)
-ax.set_ylabel("Frequency (%)")
+def find_longest_word(story):
+    raw_words = story.split()
+    longest = ""
+    for word in raw_words:
+        clean_word = word.strip('.,;:!?\"\\'*()-”“’_')
+        if len(clean_word) > len(longest):
+            longest = clean_word
+    return longest
 
-plt.show()
+
+def plot_letter_frequency(letters_only, alphabet, title, color):
+    total_letters = len(letters_only)
+    letter_counts = Counter(letters_only)
+    most_common = [(letter, letter_counts[letter]) for letter in alphabet]
+    most_common.sort(key=lambda item: item[1], reverse=True)
+
+    letters = [item[0] for item in most_common]
+    frequencies = [(item[1] / total_letters) * 100 for item in most_common]
+    x = np.arange(len(letters))
+
+    fig, ax = plt.subplots(figsize=(10, 4))
+    ax.bar(x, frequencies, width=0.6, edgecolor="white",
+           linewidth=0.7, color=color)
+    ax.set_xticks(x)
+    ax.set_xticklabels(letters)
+    ax.set_xlim(-0.5, len(letters) - 0.5)
+    ax.set_ylim(0, max(frequencies) + 2)
+    ax.set_title(title, fontsize=12, pad=10)
+    ax.set_ylabel("Frequency (%)")
+    plt.show()
+
+
+choice = input(
+    "Press 'e' for the English chart, 't' for the Turkish chart, or 'b' for both."
+).strip().lower()
+
+if choice == "e":
+    letters_only = [char.upper() for char in story1 if char.isalpha()]
+    alphabet = list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+    plot_letter_frequency(
+        letters_only,
+        alphabet,
+        "Frequency of All 26 Letters in 'Alder & Sons' Story (%)",
+        "blue",
+    )
+    longest = find_longest_word(story1)
+    print(f"Longest word for English text: '{longest}' ({len(longest)} characters)")
+
+elif choice == "t":
+    letters_only = [turkish_upper(char) for char in story2 if char.isalpha()]
+    alphabet = list("ABCÇDEFGĞHIİJKLMNOÖPRSTUÜVYZ")
+    plot_letter_frequency(
+        letters_only,
+        alphabet,
+        "Frequency of All 29 Letters in 'Çınarlı Sokağın Kitapçısı' Story (%)",
+        "red",
+    )
+    longest = find_longest_word(story2)
+    print(f"Longest word for Turkish text: '{longest}' ({len(longest)} characters)")
+
+elif choice == "b":
+    letters_only2 = [turkish_upper(char) for char in story2 if char.isalpha()]
+    alphabet2 = list("ABCÇDEFGĞHIİJKLMNOÖPRSTUÜVYZ")
+    plot_letter_frequency(
+        letters_only2,
+        alphabet2,
+        "Frequency of All 29 Letters in 'Çınarlı Sokağın Kitapçısı' Story (%)",
+        "red",
+    )
+
+    letters_only1 = [char.upper() for char in story1 if char.isalpha()]
+    alphabet1 = list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+    plot_letter_frequency(
+        letters_only1,
+        alphabet1,
+        "Frequency of All 26 Letters in 'Alder & Sons' Story (%)",
+        "blue",
+    )
+
+    longest1 = find_longest_word(story1)
+    longest2 = find_longest_word(story2)
+    print(f"Longest word for English text: '{longest1}' ({len(longest1)} characters)")
+    print(f"Longest word for Turkish text: '{longest2}' ({len(longest2)} characters)")
+else:
+    print("Invalid entry! Enter 'e' for the English chart, 't' for the Turkish chart, or 'b' for both.")
 ```
 
 

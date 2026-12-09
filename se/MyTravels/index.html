@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Travels</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>My Travels</h1>
+    <p>Little notes from the places I have been</p>
+  </header>
+
+  <!-- Slider -->
+  <section class="slider">
+    <img id="slide-image" alt="">
+    <h2 id="slide-title"></h2>
+    <button id="prev" type="button" aria-label="Previous">&#8592;</button>
+    <button id="next" type="button" aria-label="Next">&#8594;</button>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div><strong id="city-count"></strong> cities</div>
+    <div><strong id="country-count"></strong> countries</div>
+  </section>
+
+  <!-- Travel cards -->
+  <h2>Places I've been</h2>
+  <section class="cards" id="cards"></section>
+
+  <!-- Wishlist -->
+  <h2>Next on my list</h2>
+  <ul class="wishes" id="wishes"></ul>
+
+  <script src="script.js"></script>
+</body>
+</html>

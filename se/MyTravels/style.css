@@ -1,0 +1,224 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  background: #f4f9f9;
+  color: #12343b;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+h1 {
+  color: #0b7a75;
+  font-size: 2.5rem;
+}
+
+body > h2 {
+  margin: 40px 0 16px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Slider */
+.slider {
+  position: relative;
+  height: 400px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0b7a75;
+}
+
+.slider img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slider h2 {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 16px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+}
+
+.slider button {
+  position: absolute;
+  top: 45%;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: #12343b;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+#prev { left: 12px; }
+#next { right: 12px; }
+
+/* Stats */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-top: 24px;
+}
+
+.stats div {
+  text-align: center;
+}
+
+.stats strong {
+  display: block;
+  font-size: 2rem;
+  color: #a83e6c;
+}
+
+/* Travel cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  overflow: hidden;
+  border-radius: 12px;
+  background: white;
+}
+
+.card-photo {
+  height: 160px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 1.8rem;
+  font-weight: bold;
+  background: #0b7a75;
+}
+
+.card:nth-child(3n + 2) .card-photo { background: #a83e6c; }
+.card:nth-child(3n) .card-photo { background: #d08c12; }
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.card-text {
+  padding: 14px 16px;
+}
+
+/* Wishlist */
+.wishes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+}
+
+.wishes li {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #f4b73f;
+  font-weight: 600;
+}
+
+/* ---------- Effects ---------- */
+.card-media {
+  overflow: hidden;
+}
+
+.slider,
+.card {
+  box-shadow: 0 6px 18px rgba(18, 52, 59, 0.1);
+}
+
+.card,
+.wishes li,
+.stats div,
+.slider button,
+.slider img,
+.card img,
+.card-photo,
+.card h3 {
+  transition: transform 0.35s ease, box-shadow 0.35s ease,
+    background-color 0.35s ease, color 0.35s ease;
+}
+
+.wishes li {
+  cursor: default;
+}
+
+/* Soft fade when the slide changes */
+.slider.fade img,
+.slider.fade h2 {
+  animation: fade 0.6s ease;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Hover only on devices with a mouse */
+@media (hover: hover) {
+  .slider:hover img {
+    transform: scale(1.05);
+  }
+
+  .slider button:hover {
+    transform: scale(1.15);
+    background: #f4b73f;
+  }
+
+  .stats div:hover {
+    transform: translateY(-4px);
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 32px rgba(18, 52, 59, 0.22);
+  }
+
+  .card:hover img,
+  .card:hover .card-photo {
+    transform: scale(1.1);
+  }
+
+  .card:hover h3 {
+    color: #a83e6c;
+  }
+
+  .wishes li:hover {
+    transform: translateY(-4px) rotate(-2deg);
+    background: #a83e6c;
+    color: white;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
